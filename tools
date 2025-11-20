@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Tags Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        #tags {
+            background: #eee;
+            padding: 15px;
+            min-height: 80px;
+            border-radius: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 5px 10px;
+            margin: 3px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>YouTube Tags Generator</h2>
+
+    <input id="keyword" type="text" placeholder="Enter your video keyword">
+
+    <button onclick="generateTags()">Generate Tags</button>
+
+    <h3>Generated Tags:</h3>
+    <div id="tags"></div>
+
+    <button onclick="copyTags()">Copy All Tags</button>
+</div>
+
+<script>
+function generateTags() {
+    let keyword = document.getElementById("keyword").value.trim();
+
+    if (!keyword) {
+        alert("Please enter a keyword!");
+        return;
+    }
+
+    let tagList = [
+        keyword,
+        keyword + " tutorial",
+        keyword + " tips",
+        keyword + " in 2025",
+        "best " + keyword,
+        keyword + " guide",
+        keyword + " explained",
+        keyword + " ideas",
+        keyword + " trending"
+    ];
+
+    let html = "";
+    tagList.forEach(tag => {
+        html += `<span class="tag">${tag}</span>`;
+    });
+
+    document.getElementById("tags").innerHTML = html;
+}
+
+function copyTags() {
+    let tags = [...document.querySelectorAll(".tag")].map(t => t.textContent).join(", ");
+    navigator.clipboard.writeText(tags);
+    alert("Tags copied!");
+}
+</script>
+
+</body>
+</html>
